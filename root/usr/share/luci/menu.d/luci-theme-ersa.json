@@ -1,0 +1,13 @@
+{
+  "admin/ersa": {
+    "title": "Ersa Home",
+    "order": 0,
+    "action": { "type": "firstchild" }
+  },
+  "admin/ersa/home": {
+    "title": "Home network",
+    "order": 1,
+    "action": { "type": "view", "path": "ersa/dashboard" },
+    "depends": { "acl": [ "luci-mod-status-index" ] }
+  }
+}

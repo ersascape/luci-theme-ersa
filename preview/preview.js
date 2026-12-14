@@ -1,0 +1,6 @@
+const pages = new Set(['home','devices','air','login','settings']);
+function route(){const key=location.hash.slice(1);const page=pages.has(key)?key:(key==='logout'?'login':(key?'settings':'home'));document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.hash===location.hash));document.body.classList.remove('ersa-menu-open');document.body.classList.toggle('preview-login',page==='login');document.querySelector('#headerContext').textContent=({home:'Home network',devices:'Connected devices',air:'Ersa Air',settings:'Settings'})[page]||'Home network';}
+window.addEventListener('hashchange',route);route();
+document.querySelector('#menuToggle').onclick=()=>document.body.classList.toggle('ersa-menu-open');
+document.querySelector('#themeToggle').onclick=()=>document.documentElement.dataset.ersaLight=document.documentElement.dataset.ersaLight==='true'?'false':'true';document.querySelector('#themeToggle').textContent=document.documentElement.dataset.ersaLight==='true'?'☀':'☾';
+document.querySelectorAll('.rename').forEach(button=>button.onclick=()=>{const name=button.parentElement.querySelector('[data-name]');const value=prompt('Device nickname',name.textContent);if(value&&value.trim())name.textContent=value.trim();});
